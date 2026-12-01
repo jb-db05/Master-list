@@ -1,0 +1,10 @@
+# Bloomberg exports, the master-list workbook, the Focus List and published documents stay local
+data/
+output/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/

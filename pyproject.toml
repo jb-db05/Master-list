@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "masterlist"
+version = "0.1.0"
+description = "Syz Research – Master List Technical Screen (weekly trend engine, HTML screen, Bloomberg template)"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "openpyxl"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["masterlist*"]
+
+[tool.setuptools.package-data]
+"masterlist.report" = ["assets/*.html", "assets/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
