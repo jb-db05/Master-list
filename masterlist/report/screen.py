@@ -74,7 +74,7 @@ def read_stock(w: pd.Series, bw: pd.Series | None) -> dict:
         n = r.snapshot
         c = float(w.iloc[-1])
         hi = float(w.iloc[-52:].max())
-        out.update(close=c, slope=n.slope200, vs40=c / n.ma200 - 1, c4=_chg(w, 4), c13=_chg(w, 13), c52=_chg(w, 52), fh=c / hi - 1)
+        out.update(close=c, slope=n.slope200, vs40=c / n.ma200 - 1, c1=_chg(w, 1), c4=_chg(w, 4), c13=_chg(w, 13), c52=_chg(w, 52), fh=c / hi - 1)
     if bw is not None and len(w):
         b = bw[bw.index <= w.index[-1]]
         out.update(relative_weekly(w, b))
@@ -158,7 +158,7 @@ def build_html(out_dir: Path = OUT) -> Path:
     rows = [dict(t=r.ticker, n=r.name, z=r.zone, g=g_of.get(r.zone, r.zone), co=r.country, se=r.sector, ind=r.industry, sat=bool(r.satellite), foc=bool(r.focus),
                  b=r.bench, cur=r.currency, aw=_f(r.acwi, 4), ark=int(r.acwi_rank) if pd.notna(r.acwi_rank) else None, v=r.verdict, rule=r.rule, s=getattr(r, "slope", None) if isinstance(getattr(r, "slope", None), str) else None,
                  rs=r.rel_state if isinstance(getattr(r, "rel_state", None), str) else None,
-                 vs40=_f(getattr(r, "vs40", None)), c4=_f(getattr(r, "c4", None)), c13=_f(getattr(r, "c13", None)), c52=_f(getattr(r, "c52", None)),
+                 vs40=_f(getattr(r, "vs40", None)), c1=_f(getattr(r, "c1", None)), c4=_f(getattr(r, "c4", None)), c13=_f(getattr(r, "c13", None)), c52=_f(getattr(r, "c52", None)),
                  fh=_f(getattr(r, "fh", None)), rs13=_f(getattr(r, "rs13", None)), rs26=_f(getattr(r, "rs26", None)), wk=int(r.weeks),
                  lag=int(r.lag) if pd.notna(r.lag) else None) for r in S.itertuples()]
     bench = [dict(t=r.ticker, n=r.name, zb=r.zone_bench, v=r.verdict, s=r.slope if isinstance(r.slope, str) else None, vs40=_f(r.vs40), c13=_f(r.c13), c52=_f(r.c52), fh=_f(r.fh))
